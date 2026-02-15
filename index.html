@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<title>Top Up Game Otomatis</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+body {
+  font-family: Arial, sans-serif;
+  background: #0f172a;
+  color: black metalic;
+  padding: 20px;
+}
+.container {
+  max-width: 400px;
+  margin: auto;
+  background: #020617;
+  padding: 20px;
+  border-radius: 10px;
+}
+h2 { text-align: center; }
+input, select, button {
+  width: 100%;
+  margin-top: 10px;
+  padding: 12px;
+  border-radius: 6px;
+  border: none;
+}
+button {
+  background: #22c55e;
+  color: black;
+  font-weight: bold;
+  cursor: pointer;
+}
+.status {
+  margin-top: 15px;
+  text-align: center;
+}
+</style>
+</head>
+
+<body>
+<div class="container">
+  <h2>Top Up Mobile Legends</h2>
+
+  <input type="text" id="userid" placeholder="User ID (Contoh: 12345678)">
+  <input type="text" id="serverid" placeholder="Server ID (1234)">
+
+  <select id="nominal">
+    <option value="">Pilih Diamond</option>
+    <option value="86">86 Diamond - Rp20.000</option>
+    <option value="172">172 Diamond - Rp40.000</option>
+    <option value="257">257 Diamond - Rp60.000</option>
+  </select>
+
+  <button onclick="topup()">Top Up Sekarang</button>
+
+  <div class="status" id="status"></div>
+</div>
+
+<script>
+function topup() {
+  const user = document.getElementById("userid").value;
+  const server = document.getElementById("serverid").value;
+  const nominal = document.getElementById("nominal").value;
+  const status = document.getElementById("status");
+
+  if (!user || !server || !nominal) {
+    status.innerHTML = "❌ Lengkapi data!";
+    status.style.color = "red";
+    return;
+  }
+
+  status.innerHTML = "⏳ Memproses pembayaran...";
+  status.style.color = "yellow";
+
+  // SIMULASI AUTO PROSES
+  setTimeout(() => {
+    status.innerHTML = "✅ Pembayaran diterima<br>💎 Diamond sedang dikirim...";
+  }, 2000);
+
+  setTimeout(() => {
+    status.innerHTML = "🎉 Top Up Berhasil! Diamond masuk otomatis.";
+    status.style.color = "#22c55e";
+  }, 4000);
+}
+</script>
+</body>
+</html>
